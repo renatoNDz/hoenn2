@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sky-top: #87CEEB;
+  --sky-bottom: #b0e0f5;
+  --water: #4a90d9;
+  --grass: #5aaa3a;
+  --grass-dark: #3d8a28;
+  --card-bg: #d4c9a8;
+  --card-border: #8a7a5a;
+  --card-shadow: #6a5a3a;
+  --text-dark: #1a1a2e;
+  --text-mid: #3a3a5a;
+  --gold: #f0c020;
+  --hp-green: #48c048;
+  --hp-yellow: #f8d030;
+  --hp-red: #f04040;
+  --type-grass: #78c850;
+  --type-fire: #f08030;
+  --type-water: #6890f0;
+  --type-poison: #a040a0;
+  --type-electric: #f8d030;
+  --type-psychic: #f85888;
+  --type-dark: #705848;
+  --type-dragon: #7038f8;
+  --type-ghost: #705898;
+  --type-rock: #b8a038;
+  --type-ground: #e0c068;
+  --type-fighting: #c03028;
+  --type-normal: #a8a878;
+  --type-special: #7b52ab;
+  --map-bg: #78c888;
+  --map-border: #2d6a2d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100vh; }
+
+/* Pixel font via system stack with fallback */
+.font-pixel {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Sky background used on most screens */
+.sky-bg {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 60%, var(--water) 75%, var(--water) 80%, var(--grass) 80%, var(--grass-dark) 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Pixel cloud */
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 2px;
+  box-shadow: 8px 0 0 white, -8px 0 0 white, 0 -8px 0 white, 16px -4px 0 white, -16px -4px 0 white;
+  opacity: 0.85;
+}
+
+/* Card style - beige Pokémon card */
+.poke-card {
+  background: var(--card-bg);
+  border: 3px solid var(--card-border);
+  box-shadow: 4px 4px 0 var(--card-shadow);
+  image-rendering: pixelated;
+}
+
+/* Button style */
+.poke-btn {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 3px solid rgba(0,0,0,0.3);
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-transform: uppercase;
+}
+.poke-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0,0,0,0.3); }
+.poke-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0,0,0,0.3); }
+
+/* HP Bar */
+.hp-bar-container {
+  background: #584838;
+  border: 2px solid #382818;
+  height: 8px;
+  width: 100%;
+}
+.hp-bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Type badge */
+.type-badge {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+/* Map node */
+.map-node {
+  cursor: pointer;
+  transition: transform 0.15s;
+  image-rendering: pixelated;
+}
+.map-node:hover { transform: scale(1.15); }
+.map-node.available { filter: brightness(1.2); }
+.map-node.completed { filter: grayscale(0.6) brightness(0.7); cursor: default; }
+.map-node.locked { filter: grayscale(1) brightness(0.5); cursor: default; }
+
+/* Dashed path line */
+.path-line {
+  stroke: #8a7a5a;
+  stroke-dasharray: 5,4;
+  stroke-width: 2;
+  fill: none;
+}
+.path-line.active { stroke: #c8a840; }
+
+/* Sprite pixelated */
+img { image-rendering: pixelated; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #584838; }
+::-webkit-scrollbar-thumb { background: #8a7a5a; }
+
+/* Animations */
+@keyframes bounce-sprite {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shine {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.4) saturate(1.5); }
+}
+.animate-bounce-sprite { animation: bounce-sprite 1s ease-in-out infinite; }
+.animate-fade-in { animation: fade-in 0.3s ease forwards; }
+.animate-shine { animation: shine 2s ease-in-out infinite; }
